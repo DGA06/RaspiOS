@@ -3,7 +3,6 @@ ENTRY(_start)
 SECTIONS
 {
     . = 0x8000;
-    __start = .;
     .text :
     {
         *(.text._start)
@@ -25,6 +24,10 @@ SECTIONS
     {
         bss = .;
         *(.bss)
+    }
+    .ARM.exidx :
+    {
+        *(.ARM.exidx*)
     }
     . = ALIGN(4096);
     __bss_end = .;
