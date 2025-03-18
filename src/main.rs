@@ -4,12 +4,12 @@
 use core::panic::PanicInfo;
 use core::arch::asm;
 
-const GPIO_FSEL0: u32 = 0x3F20_0000;
-const GPIO_FSEL1: u32 = 0x3F20_0004;
-const GPIO_FSEL2: u32 = 0x3F20_0008;
+const GPIO_FSEL0: u32 = 0xFE20_0000;
+const GPIO_FSEL1: u32 = 0xFE20_0004;
+const GPIO_FSEL2: u32 = 0xFE20_0008;
 
-const GPIO_SET0:  u32 = 0x3F20_001C;
-const GPIO_CLR0:  u32 = 0x3F20_0028;
+const GPIO_SET0:  u32 = 0xFE20_001C;
+const GPIO_CLR0:  u32 = 0xFE20_0028;
 
 struct GPIO;
 
@@ -36,7 +36,7 @@ impl GPIO {
         let pin_num = pin%10;
         mask = mask << pin_num * 3;
 
-        //and in the NOZ of the mask
+        //and in the NOT of the mask
         val = val & !mask;
 
         //set OUR value
@@ -85,7 +85,10 @@ impl GPIO {
 pub extern "C" fn _start() -> ! {
     GPIO::set_output(21);
 
+    GPIO::set(21);
+
     loop {
+        /*
         GPIO::set(21);
 
         for _ in 0..50000 {
@@ -101,7 +104,10 @@ pub extern "C" fn _start() -> ! {
                 asm!("nop");
             }
         }
+        */
     }
+
+    GPIO::clear(21);
 }
 
 #[panic_handler]
