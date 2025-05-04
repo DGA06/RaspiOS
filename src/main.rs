@@ -85,10 +85,7 @@ impl GPIO {
 pub extern "C" fn _start() -> ! {
     GPIO::set_output(21);
 
-    GPIO::set(21);
-
     loop {
-        /*
         GPIO::set(21);
 
         for _ in 0..50000 {
@@ -104,10 +101,7 @@ pub extern "C" fn _start() -> ! {
                 asm!("nop");
             }
         }
-        */
     }
-
-    GPIO::clear(21);
 }
 
 #[panic_handler]
