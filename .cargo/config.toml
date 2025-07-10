@@ -1,5 +1,5 @@
 [build]
-target = "armv7a-none-eabi"
+target = "aarch64-unknown-none-softfloat"
 
-[target.armv7a-none-eabi]
-linker = "arm-none-eabi-ld"
+[target.aarch64-unknown-none-softfloat]
+rustflags = ["-C", "link-args=-Tlinker.lld -Map=kernel8.map"]

@@ -4,3 +4,12 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+aarch64-cpu = "10.0.0"
+panic-halt = "1.0.0"
+tock-registers = "0.10.0"
+
+[[bin]]
+name = "kernel8"
+path = "src/main.rs"
+test = false
+bench = false
