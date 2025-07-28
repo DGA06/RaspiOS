@@ -106,7 +106,9 @@ impl GPIO {
 #[link_section = ".text._start"]
 pub extern "C" fn _start() -> ! {
     if get_cpu_id() != 0 {
-        aarch64_cpu::asm::wfe();
+        loop {
+            aarch64_cpu::asm::wfe();
+        }
     }
 
     GPIO::set_output(21);
