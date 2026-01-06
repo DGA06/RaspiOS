@@ -1,26 +1,21 @@
 #![no_std]
 #![no_main]
 
+mod pi4b;
+
 use aarch64_cpu::asm::nop;
 use aarch64_cpu::registers::Readable;
 use panic_halt as _;
 
-const GPIO_FSEL0: u32 = 0xFE20_0000;
-const GPIO_FSEL1: u32 = 0xFE20_0004;
-const GPIO_FSEL2: u32 = 0xFE20_0008;
-const GPIO_FSEL3: u32 = 0xFE20_000c;
-const GPIO_FSEL4: u32 = 0xFE20_0010;
-
-const GPIO_SET0:  u32 = 0xFE20_001C;
-const GPIO_SET1:  u32 = 0xFE20_0020;
-
-const GPIO_CLR0:  u32 = 0xFE20_0028;
-const GPIO_CLR1:  u32 = 0xFE20_002c;
+use pi4b::gpio::constants::*;
 
 struct GPIO;
 
 impl GPIO {
     pub fn set_output(pin: u32) {
+        if pin > 57 {
+            panic!("PIN cannot be greater than 57!");
+        }
         let reg = pin/10;
         let register = match reg {
             0 => GPIO_FSEL0,
@@ -28,7 +23,8 @@ impl GPIO {
             2 => GPIO_FSEL2,
             3 => GPIO_FSEL3,
             4 => GPIO_FSEL4,
-            _ => panic!("register could not be calculated, PIN cannot be greater than 29!"),
+            5 => GPIO_FSEL5,
+            _ => {GPIO_FSEL0}
         };
 
         let mut val: u32;
