@@ -15,7 +15,7 @@ pub extern "C" fn kernel_main() -> ! {
 
     let led_pin: u32 = 21;
 
-    gpio::set_output(led_pin);
+    gpio::set_pin_function(led_pin, gpio::Function::Output);
 
     loop {
         gpio::set_pin(led_pin);

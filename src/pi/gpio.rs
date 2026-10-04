@@ -1,7 +1,8 @@
 use crate::pi::board::gpio::constants::*;
+pub use crate::pi::board::gpio::Function;
 use crate::pi::{read_reg, write_reg};
 
-pub fn set_output(pin: u32) {
+pub fn set_pin_function(pin: u32, func: Function) {
     if pin > 57 {
         panic!("PIN cannot be greater than 57!");
     }
@@ -26,7 +27,7 @@ pub fn set_output(pin: u32) {
     val &= !mask;
 
     //set OUR value
-    val |= 1 << (pin_num * 3);
+    val |= func.value() << (pin_num * 3);
 
     write_reg(register, val);
 }
@@ -66,4 +67,3 @@ pub fn clear_pin(pin: u32) {
     //SET/CLR registers are write-only: writing 1 affects only that pin
     write_reg(register, 1 << bit_pos);
 }
-

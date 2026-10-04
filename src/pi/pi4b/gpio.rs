@@ -13,3 +13,21 @@ pub mod constants {
     pub const GPIO_CLR1:  usize = 0xFE20_002C;
 }
 
+#[allow(dead_code)] //not every function is used yet
+#[derive(Clone, Copy)]
+pub enum Function {
+    Input = 0b000,
+    Output = 0b001,
+    Alt0 = 0b100,
+    Alt1 = 0b101,
+    Alt2 = 0b110,
+    Alt3 = 0b111,
+    Alt4 = 0b011,
+    Alt5 = 0b010,
+}
+
+impl Function {
+    pub fn value(self) -> u32 {
+        self as u32
+    }
+}
