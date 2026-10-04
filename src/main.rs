@@ -6,8 +6,27 @@ mod arm_helper;
 
 use panic_halt as _;
 
-use pi::{Gpio, Watchdog};
+use pi::*;
 use arm_helper::*;
+
+#[unsafe(no_mangle)]
+pub extern "C" fn kernel_main() -> ! {
+    watchdog::stop();
+
+    let led_pin: u32 = 21;
+
+    gpio::set_output(led_pin);
+
+    loop {
+        gpio::set_pin(led_pin);
+
+        milli_delay(1000);
+
+        gpio::clear_pin(led_pin);
+
+        milli_delay(1000);
+    }
+}
 
 //entry point, placed at the start of kernel8.img by linker.lld
 //Rust needs a valid stack, so the setup has to happen in assembly before kernel_main
@@ -41,22 +60,3 @@ _start:
 4:  bl    kernel_main
     b     1b
 "#);
-
-#[unsafe(no_mangle)]
-pub extern "C" fn kernel_main() -> ! {
-    Watchdog::stop();
-
-    let led_pin: u32 = 21;
-
-    Gpio::set_output(led_pin);
-
-    loop {
-        Gpio::set(led_pin);
-
-        milli_delay(1000);
-
-        Gpio::clear(led_pin);
-
-        milli_delay(1000);
-    }
-}
