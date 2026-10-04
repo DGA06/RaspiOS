@@ -6,7 +6,7 @@ mod arm_helper;
 
 use panic_halt as _;
 
-use pi::Gpio;
+use pi::{Gpio, Watchdog};
 use arm_helper::*;
 
 //entry point, placed at the start of kernel8.img by linker.lld
@@ -44,6 +44,8 @@ _start:
 
 #[unsafe(no_mangle)]
 pub extern "C" fn kernel_main() -> ! {
+    Watchdog::stop();
+
     let led_pin: u32 = 21;
 
     Gpio::set_output(led_pin);

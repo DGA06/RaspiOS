@@ -1,0 +1,8 @@
+pub mod constants {
+    //power management block, holds the watchdog (not documented in the BCM2711 PDF, same as Linux bcm2835_wdt)
+    pub const PM_RSTC:     usize = 0xFE10_001C;
+
+    //every write to a PM register has to contain this password in the upper bits
+    pub const PM_PASSWORD:   u32 = 0x5A00_0000;
+    pub const PM_RSTC_RESET: u32 = 0x0000_0102;
+}

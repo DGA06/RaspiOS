@@ -5,6 +5,8 @@ compile_error!("No board selected! Enable a board feature, e.g. `--features pi4b
 mod pi4b;
 #[cfg(feature = "pi4b")]
 use crate::pi::pi4b::gpio::constants::*;
+#[cfg(feature = "pi4b")]
+use crate::pi::pi4b::watchdog::constants::*;
 
 pub struct Gpio;
 
@@ -76,7 +78,17 @@ impl Gpio {
     }
 }
 
-//GPIO registers are 32 bit wide, so always access them as u32
+pub struct Watchdog;
+
+impl Watchdog {
+    //the firmware can start the watchdog before jumping to the kernel,
+    //if it is not stopped (or fed) the Pi resets after ~17 seconds
+    pub fn stop() {
+        write_reg(PM_RSTC, PM_PASSWORD | PM_RSTC_RESET);
+    }
+}
+
+//peripheral registers are 32 bit wide, so always access them as u32
 fn read_reg(address: usize) -> u32 {
     unsafe { core::ptr::read_volatile(address as *const u32) }
 }
