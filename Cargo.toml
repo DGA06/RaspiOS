@@ -12,3 +12,7 @@ name = "kernel8"
 path = "src/main.rs"
 test = false
 bench = false
+
+[features]
+default = ["pi4b"]
+pi4b = []

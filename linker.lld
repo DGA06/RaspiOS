@@ -2,31 +2,38 @@ ENTRY(_start)
 
 SECTIONS
 {
-    . = 0x8000;
+    /* the Pi 4 firmware loads kernel8.img to 0x80000 */
+    . = 0x80000;
+
+    /* the stack grows down from the start of the kernel */
+    __stack_top = .;
+
     .text :
     {
-        *(.text._start)
-        *(.text)
+        KEEP(*(.text._start)) /* _start has to be the first byte of the image */
+        *(.text .text.*)
     }
-    .rodata :
+    .rodata : ALIGN(8)
     {
-        *(.rodata*)
+        *(.rodata .rodata.*)
     }
-    .data :
+    .data : ALIGN(8)
     {
-        *(.data)
+        *(.data .data.*)
     }
-    __bss_start = .;
-    .bss :
+    .bss (NOLOAD) : ALIGN(8)
     {
-        bss = .;
-        *(.bss)
+        __bss_start = .;
+        *(.bss .bss.* COMMON)
+        . = ALIGN(8); /* _start zeroes .bss in 8 byte steps */
+        __bss_end = .;
     }
-    .ARM.exidx :
+
+    /* unwind info is not needed (panic-halt) and would end up in front of _start */
+    /DISCARD/ :
     {
+        *(.eh_frame*)
         *(.ARM.exidx*)
+        *(.comment)
     }
-    __bss_end = .;
-    __bss_size = __bss_end - __bss_start;
-    __end = .;
 }

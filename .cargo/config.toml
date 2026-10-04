@@ -2,4 +2,4 @@
 target = "aarch64-unknown-none-softfloat"
 
 [target.aarch64-unknown-none-softfloat]
-rustflags = ["-C", "link-args=-Tlinker.lld -Map=kernel8.map"]
+rustflags = ["-C", "link-args=-Tlinker.lld -Map=kernel8.map", "-C", "force-unwind-tables=no"]
