@@ -1,5 +1,5 @@
 use crate::pi::board::gpio::registers::*;
-pub use crate::pi::board::gpio::Function;
+pub use crate::pi::board::gpio::{Function, Resistor};
 use crate::pi::{read_reg, write_reg};
 
 pub fn set_pin_function(pin: u32, func: Function) {
@@ -8,12 +8,12 @@ pub fn set_pin_function(pin: u32, func: Function) {
     }
 
     let register = match pin/10 {
-        0 => GPIO_FSEL0,
-        1 => GPIO_FSEL1,
-        2 => GPIO_FSEL2,
-        3 => GPIO_FSEL3,
-        4 => GPIO_FSEL4,
-        5 => GPIO_FSEL5,
+        0 => GPFSEL0,
+        1 => GPFSEL1,
+        2 => GPFSEL2,
+        3 => GPFSEL3,
+        4 => GPFSEL4,
+        5 => GPFSEL5,
         _ => unreachable!()
     };
 
@@ -38,10 +38,10 @@ pub fn set_pin(pin: u32) {
     }
 
     let register = if pin <= 31 {
-        GPIO_SET0
+        GPSET0
     }
     else {
-        GPIO_SET1
+        GPSET1
     };
 
     let bit_pos = pin % 32;
@@ -56,14 +56,42 @@ pub fn clear_pin(pin: u32) {
     }
 
     let register = if pin <= 31 {
-        GPIO_CLR0
+        GPCLR0
     }
     else {
-        GPIO_CLR1
+        GPCLR1
     };
 
     let bit_pos = pin % 32;
 
     //SET/CLR registers are write-only: writing 1 affects only that pin
     write_reg(register, 1 << bit_pos);
+}
+
+pub fn set_pin_resistor(pin: u32, resistor: Resistor) {
+    if pin > 57 {
+        panic!("PIN cannot be greater than 57!");
+    }
+
+    let register = match pin/16 {
+        0 => GPIO_PUP_PDN_CNTRL_REG0,
+        1 => GPIO_PUP_PDN_CNTRL_REG1,
+        2 => GPIO_PUP_PDN_CNTRL_REG2,
+        3 => GPIO_PUP_PDN_CNTRL_REG3,
+        _ => unreachable!()
+    };
+
+    let mut val = read_reg(register);
+
+    //create mask and shift it to the right position
+    let pin_num = pin%16;
+    let mask: u32 = 0b11 << (pin_num * 2);
+
+    //and in the NOT of the mask
+    val &= !mask;
+
+    //set OUR value
+    val |= resistor.value() << (pin_num * 2);
+
+    write_reg(register, val);
 }

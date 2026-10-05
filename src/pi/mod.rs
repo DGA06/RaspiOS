@@ -7,6 +7,7 @@ use crate::pi::pi4b as board;
 mod pi4b;
 pub mod gpio;
 pub mod watchdog;
+pub mod auxiliary;
 
 //peripheral registers are 32 bit wide, so always access them as u32
 fn read_reg(address: usize) -> u32 {

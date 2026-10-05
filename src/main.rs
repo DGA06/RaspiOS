@@ -13,16 +13,21 @@ use arm_helper::*;
 pub extern "C" fn kernel_main() -> ! {
     watchdog::stop();
 
+    auxiliary::mini_uart::init(9600);
+    auxiliary::mini_uart::write_str("RaspiOS booted\n");
+
     let led_pin: u32 = 21;
 
     gpio::set_pin_function(led_pin, gpio::Function::Output);
 
     loop {
         gpio::set_pin(led_pin);
+        auxiliary::mini_uart::write_str("LED on\n");
 
         milli_delay(1000);
 
         gpio::clear_pin(led_pin);
+        auxiliary::mini_uart::write_str("LED off\n");
 
         milli_delay(1000);
     }

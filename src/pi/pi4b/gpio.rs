@@ -1,18 +1,28 @@
 pub mod registers {
-    pub const GPIO_FSEL0: usize = 0xFE20_0000;
-    pub const GPIO_FSEL1: usize = 0xFE20_0004;
-    pub const GPIO_FSEL2: usize = 0xFE20_0008;
-    pub const GPIO_FSEL3: usize = 0xFE20_000C;
-    pub const GPIO_FSEL4: usize = 0xFE20_0010;
-    pub const GPIO_FSEL5: usize = 0xFE20_0014;
+    //GPIO Function Select 0-5
+    pub const GPFSEL0: usize = 0xFE20_0000;
+    pub const GPFSEL1: usize = 0xFE20_0004;
+    pub const GPFSEL2: usize = 0xFE20_0008;
+    pub const GPFSEL3: usize = 0xFE20_000C;
+    pub const GPFSEL4: usize = 0xFE20_0010;
+    pub const GPFSEL5: usize = 0xFE20_0014;
 
-    pub const GPIO_SET0:  usize = 0xFE20_001C;
-    pub const GPIO_SET1:  usize = 0xFE20_0020;
+    //GPIO Pin Output Set 0-1
+    pub const GPSET0:  usize = 0xFE20_001C;
+    pub const GPSET1:  usize = 0xFE20_0020;
 
-    pub const GPIO_CLR0:  usize = 0xFE20_0028;
-    pub const GPIO_CLR1:  usize = 0xFE20_002C;
+    //GPIO Pin Output Clear 0-1
+    pub const GPCLR0:  usize = 0xFE20_0028;
+    pub const GPCLR1:  usize = 0xFE20_002C;
+
+    //GPIO Pull-up / Pull-down Register 0-1
+    pub const GPIO_PUP_PDN_CNTRL_REG0: usize = 0xFE20_00E4;
+    pub const GPIO_PUP_PDN_CNTRL_REG1: usize = 0xFE20_00E8;
+    pub const GPIO_PUP_PDN_CNTRL_REG2: usize = 0xFE20_00EC;
+    pub const GPIO_PUP_PDN_CNTRL_REG3: usize = 0xFE20_00F0;
 }
 
+//Function for the FSEL Registers
 #[allow(dead_code)] //not every function is used yet
 #[derive(Clone, Copy)]
 pub enum Function {
@@ -31,3 +41,19 @@ impl Function {
         self as u32
     }
 }
+
+//Resistor for the Pull-up / Pull-down Registers
+#[allow(dead_code)] //not every resistor is used yet
+#[derive(Clone, Copy)]
+pub enum Resistor {
+    None = 0b00,
+    PullUp = 0b01,
+    PullDown = 0b10,
+}
+
+impl Resistor {
+    pub fn value(self) -> u32 {
+        self as u32
+    }
+}
+
