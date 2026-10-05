@@ -1,4 +1,4 @@
-pub mod constants {
+pub mod registers {
     pub const GPIO_FSEL0: usize = 0xFE20_0000;
     pub const GPIO_FSEL1: usize = 0xFE20_0004;
     pub const GPIO_FSEL2: usize = 0xFE20_0008;

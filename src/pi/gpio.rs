@@ -1,4 +1,4 @@
-use crate::pi::board::gpio::constants::*;
+use crate::pi::board::gpio::registers::*;
 pub use crate::pi::board::gpio::Function;
 use crate::pi::{read_reg, write_reg};
 
