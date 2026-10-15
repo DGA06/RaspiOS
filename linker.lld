@@ -25,7 +25,6 @@ SECTIONS
     {
         __bss_start = .;
         *(.bss .bss.* COMMON)
-        . = ALIGN(8); /* _start zeroes .bss in 8 byte steps */
         __bss_end = .;
     }
 
