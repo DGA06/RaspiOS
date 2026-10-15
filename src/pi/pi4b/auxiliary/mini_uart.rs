@@ -44,4 +44,7 @@ pub mod values {
 
     //LSR: transmitter can accept at least one byte
     pub const LSR_TX_EMPTY: u32 = 1 << 5;
+
+    //LSR: receive FIFO holds at least one byte
+    pub const LSR_DATA_READY: u32 = 1 << 0;
 }

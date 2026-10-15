@@ -44,6 +44,26 @@ pub fn write_str(s: &str) {
     }
 }
 
+//echoes everything in the receive-FIFO back, does nothing if nothing was received
+pub fn read() {
+    if !data_ready() {
+        return;
+    }
+
+    write_str("echo: ");
+
+    //reading AUX_MU_IO_REG removes the byte from the FIFO
+    while data_ready() {
+        write_byte((read_reg(AUX_MU_IO_REG) & 0xFF) as u8);
+    }
+
+    write_str("\n");
+}
+
+fn data_ready() -> bool {
+    read_reg(AUX_MU_LSR_REG) & LSR_DATA_READY != 0
+}
+
 //lets the mini UART be used with write!/writeln! (core::fmt)
 pub struct Writer;
 

@@ -28,7 +28,7 @@ SECTIONS
         __bss_end = .;
     }
 
-    /* unwind info is not needed (panic-halt) and would end up in front of _start */
+    /* unwind info is not needed (the panic handler halts, no unwinding) and would end up in front of _start */
     /DISCARD/ :
     {
         *(.eh_frame*)

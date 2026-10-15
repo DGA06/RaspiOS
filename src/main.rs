@@ -39,16 +39,20 @@ fn kernel_main() -> ! {
 
     gpio::set_pin_function(led_pin, gpio::Function::Output);
 
-    for _ in 0..5 {
+    for _ in 0..20 {
         gpio::set_pin(led_pin);
         auxiliary::mini_uart::write_str("LED on\n");
 
         milli_delay(1000);
 
+        auxiliary::mini_uart::read();
+
         gpio::clear_pin(led_pin);
         auxiliary::mini_uart::write_str("LED off\n");
 
         milli_delay(1000);
+
+        auxiliary::mini_uart::read();
     }
 
     panic!("kernel end reached!")

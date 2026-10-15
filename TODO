@@ -1,2 +1,4 @@
+-interrupts
+-basic mini-uart comms
 -Connection to ESP
 -Wifi connection via ESP
