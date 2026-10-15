@@ -3,8 +3,7 @@
 
 mod pi;
 mod arm_helper;
-
-use panic_halt as _;
+mod panic;
 
 use pi::*;
 use arm_helper::*;
@@ -28,11 +27,11 @@ pub extern "C" fn _start() -> ! {
     kernel_main()
 }
 
-//inline(never) so kernel_main gets its own stack frame on the new stack
 #[inline(never)]
 fn kernel_main() -> ! {
     watchdog::stop();
 
+    //mini_uart must be initialized for proper panic handling!!! Do this always at the start!!!
     auxiliary::mini_uart::init(9600);
     auxiliary::mini_uart::write_str("RaspiOS booted\n");
 
@@ -40,7 +39,7 @@ fn kernel_main() -> ! {
 
     gpio::set_pin_function(led_pin, gpio::Function::Output);
 
-    loop {
+    for _ in 0..5 {
         gpio::set_pin(led_pin);
         auxiliary::mini_uart::write_str("LED on\n");
 
@@ -51,4 +50,6 @@ fn kernel_main() -> ! {
 
         milli_delay(1000);
     }
+
+    panic!("kernel end reached!")
 }

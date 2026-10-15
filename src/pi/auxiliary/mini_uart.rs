@@ -43,3 +43,13 @@ pub fn write_str(s: &str) {
         write_byte(byte);
     }
 }
+
+//lets the mini UART be used with write!/writeln! (core::fmt)
+pub struct Writer;
+
+impl core::fmt::Write for Writer {
+    fn write_str(&mut self, s: &str) -> core::fmt::Result {
+        write_str(s);
+        Ok(())
+    }
+}
