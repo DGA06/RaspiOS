@@ -29,6 +29,7 @@ pub extern "C" fn _start() -> ! {
 
 #[inline(never)]
 fn kernel_main() -> ! {
+    //stop watchdog for init
     watchdog::stop();
 
     //mini_uart must be initialized for proper panic handling!!! Do this always at the start!!!
@@ -39,7 +40,9 @@ fn kernel_main() -> ! {
 
     gpio::set_pin_function(led_pin, gpio::Function::Output);
 
-    for _ in 0..20 {
+    //restart watchdog
+    watchdog::reset();
+    loop {
         gpio::set_pin(led_pin);
         auxiliary::mini_uart::write_str("LED on\n");
 
@@ -53,7 +56,7 @@ fn kernel_main() -> ! {
         milli_delay(1000);
 
         auxiliary::mini_uart::read();
-    }
 
-    panic!("kernel end reached!")
+        watchdog::feed();
+    }
 }
