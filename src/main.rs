@@ -1,6 +1,7 @@
 #![no_std]
 #![no_main]
 
+use core::fmt::Write;
 mod pi;
 mod arm_helper;
 mod panic;
@@ -22,6 +23,15 @@ pub extern "C" fn _start() -> ! {
         }
     }
 
+    if get_current_el() == 2 {
+        switch_to_el1(el1_entry)
+    }
+    else {
+        el1_entry()
+    }
+}
+
+pub extern "C" fn el1_entry() -> ! {
     zero_bss();
 
     kernel_main()
@@ -34,7 +44,10 @@ fn kernel_main() -> ! {
 
     //mini_uart must be initialized for proper panic handling!!! Do this always at the start!!!
     auxiliary::mini_uart::init(9600);
-    auxiliary::mini_uart::write_str("RaspiOS booted\n");
+
+    let mut debugger = auxiliary::mini_uart::Writer;
+    write!(debugger, "RaspiOS booted\n").expect("Debug message failed!");
+    write!(debugger, "Current EL:{}\n", get_current_el()).expect("Debug message failed!");
 
     let led_pin: u32 = 21;
 
